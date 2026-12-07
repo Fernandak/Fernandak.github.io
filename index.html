@@ -1,22 +1,65 @@
-<!DOCTYPE html>
-<html>
-	<head>
-		<title>\curriculo</title>
-		<meta charset="UTF-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<link href="https://fonts.googleapis.com/css?family=Roboto+Mono" rel="stylesheet">
-		<link rel="shortcut icon" type="image/png" href="./images/favicon.png"/>
-		<link rel="stylesheet" type="text/css" href="./css/style.css"/>
-		<meta name="theme-color" content="#000000">
-		<script src="./js/curriculo.js"></script>	
-	</head>
-	<body>
-		<main>
-			<article id="cmd">				
-				<span id="txt"></span>
-				<div id="pointer" class="animation">▍</div>				
-			</article>	
-		</main>
-		</br>
-	</body>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fernanda Pereira Ferreira | Engenharia, arquitetura e IA</title>
+  <meta name="description" content="Portfólio profissional de Fernanda Pereira Ferreira: engenharia de software, arquitetura e inteligência artificial aplicada.">
+  <meta name="theme-color" content="#0b1019">
+  <link rel="canonical" href="https://fernandak.github.io/pt-br/">
+  <link rel="alternate" hreflang="pt-BR" href="https://fernandak.github.io/pt-br/">
+  <link rel="alternate" hreflang="en" href="https://fernandak.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://fernandak.github.io/pt-br/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fernanda Pereira Ferreira">
+  <meta property="og:description" content="Portfólio profissional de Fernanda Pereira Ferreira: engenharia de software, arquitetura e inteligência artificial aplicada.">
+  <meta property="og:url" content="https://fernandak.github.io/pt-br/">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="/assets/brand/fpf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/pt-br/" aria-label="Fernanda Pereira Ferreira"><img src="/assets/brand/fpf.svg" width="64" height="40" alt="FPF"></a>
+      <nav aria-label="Navegação principal"><a href="#about">Sobre</a><a href="#projects">Projetos</a><a href="#architecture">Arquitetura</a><a href="#ai-lab">Laboratório de IA</a><a href="#terminal">Terminal</a></nav>
+      <div class="controls">
+        <a data-language="pt" href="/pt-br/" lang="pt-BR" aria-current="page">PT-BR</a>
+        <a data-language="en" href="/en/" lang="en" >EN</a>
+        <button id="theme" type="button" aria-label="Alternar tema" hidden>Tema</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="name">
+      <p class="eyebrow">ENGENHARIA DE SOFTWARE · ARQUITETURA · IA</p>
+      <h1 id="name">Fernanda Pereira Ferreira</h1>
+      <p class="hero-subtitle">Engenharia de hoje. Arquitetura de amanhã.</p>
+      <p class="lede">Desenvolvendo soluções confiáveis, evoluindo sistemas complexos e explorando inteligência artificial aplicada à engenharia de software.</p>
+      <div class="actions"><a class="button primary" href="#projects">Explorar projetos</a><a class="button secondary" href="https://github.com/Fernandak">GitHub ↗</a></div>
+      <div class="pillars" aria-label="Áreas de atuação"><span>ENGINEERING</span><span>ARCHITECTURE</span><span>APPLIED AI</span></div>
+    </section>
+    <section id="about"><h2>Sobre</h2><p>Atuo em engenharia de software, com foco em desenvolvimento back-end, integrações e modernização de sistemas. Minha direção profissional é a arquitetura de software, com interesse em sistemas distribuídos, segurança e inteligência artificial aplicada.</p></section>
+    <div class="section-grid">
+      <section id="engineering" class="panel"><h2>Engenharia</h2><p>Java, Spring Boot, APIs REST, integração, SQL, testes automatizados e práticas de entrega de software.</p></section>
+      <section id="architecture" class="panel"><h2>Arquitetura</h2><p>Estudos de caso e decisões arquiteturais serão publicados com evidências, limitações e distinção entre a arquitetura atual e a proposta.</p></section>
+      <section id="ai-lab" class="panel"><h2>Laboratório de IA</h2><p>Área reservada para experimentos públicos, reproduzíveis e isolados com agentes, modelos de linguagem e automação. Nenhum experimento é apresentado como concluído sem evidência.</p></section>
+    </div>
+    <section id="projects"><h2>Projetos</h2><p>Projetos públicos de aprendizado e evolução. O estado e os resultados de cada projeto devem ser consultados no código e nas issues.</p>
+      <div class="projects"><article class="panel project"><h3>techManage</h3><p class="tags">Java · Spring Boot · H2</p><p>Aplicação Java para gestão de usuários e evolução da qualidade de software.</p><a href="https://github.com/Fernandak/techManage">Código e documentação ↗<span class="sr-only"> — techManage</span></a></article><article class="panel project"><h3>E-commerce</h3><p class="tags">Java · Spring Cloud</p><p>Projeto de aprendizado em serviços distribuídos e integração.</p><a href="https://github.com/Fernandak/E-commerce">Código e documentação ↗<span class="sr-only"> — E-commerce</span></a></article><article class="panel project"><h3>ProductAPI</h3><p class="tags">Java · OpenFeign</p><p>Exemplo de integração REST com OpenFeign.</p><a href="https://github.com/Fernandak/ProductAPI">Código e documentação ↗<span class="sr-only"> — ProductAPI</span></a></article><article class="panel project"><h3>gerenciador</h3><p class="tags">Java · MVC · PostgreSQL</p><p>Aplicação MVC para cadastro de clientes.</p><a href="https://github.com/Fernandak/gerenciador">Código e documentação ↗<span class="sr-only"> — gerenciador</span></a></article><article class="panel project"><h3>FatorR</h3><p class="tags">Java · Discovery</p><p>Projeto em fase inicial de investigação de produto.</p><a href="https://github.com/Fernandak/FatorR">Código e documentação ↗<span class="sr-only"> — FatorR</span></a></article></div>
+    </section>
+    <section id="insights"><h2>Artigos</h2><p>Artigos técnicos e estudos de caso em preparação. As publicações serão revisadas e terão referências e resultados verificáveis.</p></section>
+    <section id="terminal"><h2>Terminal</h2><p>Terminal interativo local inspirado na versão original. Digite help para consultar os comandos disponíveis; nenhuma entrada é executada como código.</p>
+      <div class="terminal-panel">
+        <pre id="terminal-output" aria-live="polite" aria-atomic="false">FPF — terminal local. Digite help.</pre>
+        <form id="terminal-form" hidden><label for="terminal-input">Comando</label><div class="terminal-row"><input id="terminal-input" maxlength="80" autocomplete="off" spellcheck="false"><button type="submit">Executar</button></div></form>
+        <noscript><p>O terminal requer JavaScript. O restante do site permanece disponível.</p></noscript>
+      </div>
+    </section>
+    <section id="contact"><h2>Contato</h2><p>Acompanhe os projetos e entre em contato por meio do perfil público no GitHub.</p><a href="https://github.com/Fernandak">github.com/Fernandak</a></section>
+  </main>
+  <footer class="wrap footer"><p>© Fernanda Pereira Ferreira · Conteúdo profissional e projetos públicos. Sem rastreadores externos.</p></footer>
+</body>
 </html>
