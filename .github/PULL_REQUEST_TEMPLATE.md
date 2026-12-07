@@ -1,22 +1,22 @@
 ## Objetivo / Purpose
-Refer?ncia ? issue (use `Refs #N`; encerramento somente ap?s valida??o).
+Referência à issue (use `Refs #N`; encerramento somente após validação).
 
 ## Escopo e risco / Scope and risk
-- Risco: baixo / m?dio / alto
-- Altera??es e n?o objetivos:
+- Risco: baixo / médio / alto
+- Alterações e não objetivos:
 
-## Evid?ncias / Evidence
+## Evidências / Evidence
 - SHA avaliado:
 - Ambiente, comandos e resultados:
-- Testes n?o executados e motivo:
-- Seguran?a e depend?ncias:
-- ADR e rollback quando aplic?veis:
+- Testes não executados e motivo:
+- Segurança e dependências:
+- ADR e rollback quando aplicáveis:
 
 ## Checklist
-- [ ] Crit?rios de aceita??o atendidos ou pend?ncias expl?citas.
-- [ ] Testes aplic?veis executados; nenhuma regress?o conhecida.
-- [ ] Sem segredos, dados privados ou informa??es confidenciais.
-- [ ] Documenta??o e evid?ncias atualizadas.
-- [ ] Revis?o humana da revis?o exata solicitada.
+- [ ] Critérios de aceitação atendidos ou pendências explícitas.
+- [ ] Testes aplicáveis executados; nenhuma regressão conhecida.
+- [ ] Sem segredos, dados privados ou informações confidenciais.
+- [ ] Documentação e evidências atualizadas.
+- [ ] Revisão humana da revisão exata solicitada.
 
-**Merge:** somente ap?s aprova??o humana expl?cita da revis?o exata; novos commits exigem revalida??o. N?o habilite auto-merge sem autoriza??o.
+**Merge:** somente após aprovação humana explícita da revisão exata; novos commits exigem revalidação. Não habilite auto-merge sem autorização.

@@ -1,6 +1,6 @@
 ---
 name: Atividade de engenharia / Engineering task
-about: Registre problema, escopo, risco e crit?rios verific?veis.
+about: Registre problema, escopo, risco e critérios verificáveis.
 title: '[ID] '
 labels: ''
 assignees: ''
@@ -11,18 +11,18 @@ assignees: ''
 ## Escopo e fora do escopo / Scope and non-goals
 
 ## Prioridade e risco / Priority and risk
-P0 (cr?tico, aplicabilidade confirmada ou condicional), P1 ou P2; risco baixo, m?dio ou alto. Justifique.
+P0 (crítico, aplicabilidade confirmada ou condicional), P1 ou P2; risco baixo, médio ou alto. Justifique.
 
 ## Requisitos e alternativas / Requirements and alternatives
 
-## Crit?rios de aceita??o / Acceptance criteria
-- [ ] Crit?rio verific?vel.
-- [ ] Evid?ncia vinculada ? revis?o exata.
+## Critérios de aceitação / Acceptance criteria
+- [ ] Critério verificável.
+- [ ] Evidência vinculada à revisão exata.
 
-## Testes e seguran?a / Tests and security
-Use fixtures sint?ticas e ambiente isolado; n?o publique segredos, dados pessoais ou detalhes explor?veis. Para vulnerabilidade sens?vel, use canal privado do mantenedor.
+## Testes e segurança / Tests and security
+Use fixtures sintéticas e ambiente isolado; não publique segredos, dados pessoais ou detalhes exploráveis. Para vulnerabilidade sensível, use canal privado do mantenedor.
 
-## Depend?ncias, ADR e rollback / Dependencies, ADR and rollback
+## Dependências, ADR e rollback / Dependencies, ADR and rollback
 
-## Evid?ncias e encerramento / Evidence and closure
-Revis?o humana antes do merge; valida??o posterior conforme aplic?vel. N?o feche sem comprova??o.
+## Evidências e encerramento / Evidence and closure
+Revisão humana antes do merge; validação posterior conforme aplicável. Não feche sem comprovação.
