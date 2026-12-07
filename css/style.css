@@ -21,3 +21,5 @@ main>section,.section-grid{padding-block:2rem}p{max-width:75ch;margin:.6rem 0 1r
 .terminal-panel label,.terminal-panel p{color:#e2e8f0}.footer{border-top:1px solid var(--border);padding-block:1.5rem;font-size:.9rem}
 .skip,.sr-only{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip:focus{position:fixed;top:1rem;left:1rem;inline-size:auto;block-size:auto;clip-path:none;background:var(--panel);padding:1rem;z-index:10}
 [hidden]{display:none!important}@media(max-width:600px){.wrap{width:calc(100% - 1.5rem)}.header-inner{align-items:flex-start}nav{order:3;width:100%;gap:.6rem 1rem}.hero{padding-block:3rem}}
+
+.flow-figure{margin:1.5rem 0;padding:1rem;border:1px solid var(--border);border-radius:.8rem;background:var(--panel)}.flow-figure figcaption{font-weight:600;color:var(--text);margin-bottom:1rem}.flow-diagram{display:flex;flex-wrap:wrap;gap:.75rem 1.4rem;margin:0;padding-left:1.65rem}.flow-diagram li{flex:1 1 150px;border:1px solid var(--border);border-radius:.45rem;padding:.7rem;color:var(--text);background:var(--bg);overflow-wrap:anywhere}.flow-diagram li::marker{color:var(--accent);font-weight:700}

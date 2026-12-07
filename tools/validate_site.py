@@ -64,6 +64,11 @@ def validate(path, language, canonical, expected=EXPECTED, is_home=True, pt_url=
             assert dest.exists(), f"Missing local path: {ref}"
             if dest.is_dir():
                 assert (dest / "index.html").exists()
+                dest = dest / "index.html"
+            if parsed.fragment and dest.suffix == ".html":
+                target = Document()
+                target.feed(dest.read_text(encoding="utf-8"))
+                assert parsed.fragment in target.ids, f"Missing cross-page anchor: {ref}"
         elif not parsed.path and parsed.fragment:
             assert parsed.fragment in page.ids, f"Missing anchor: {ref}"
     return set(page.ids)
@@ -77,7 +82,7 @@ ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 locations = {node.text for node in ET.parse(ROOT / "sitemap.xml").findall(".//s:loc", ns)}
 expected_locations = {SITE + "/pt-br/", SITE + "/en/"}
 case_ids = {"problem", "current", "decision", "evidence", "limitations", "references"}
-for slug in ["techmanage-test-isolation","productapi-update-contract"]:
+for slug in ["techmanage-test-isolation","productapi-update-contract","gerenciador-mvc-security","productapi-upstream-resilience"]:
     pt_url = f"/pt-br/case-studies/{slug}/"
     en_url = f"/en/case-studies/{slug}/"
     a = validate(ROOT / pt_url.lstrip("/") / "index.html", "pt-BR", pt_url, case_ids, False, pt_url, en_url)
@@ -89,4 +94,4 @@ assert (ROOT / ".nojekyll").exists()
 assert "Sitemap: " + SITE + "/sitemap.xml" in (ROOT / "robots.txt").read_text()
 js = (ROOT / "js/site.js").read_text()
 assert "innerHTML" not in js and "eval(" not in js and "new Function" not in js
-print("PASS: 7 pages (3 home, 4 case studies), PT/EN anchor parity, local resources, canonical/hreflang, sitemap, terminal static safety checks")
+print("PASS: 11 pages (3 home, 8 case studies), PT/EN anchor parity, local resources, cross-page anchors, canonical/hreflang, sitemap, terminal static safety checks")

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gerenciador — segurança das operações MVC | Fernanda Pereira Ferreira</title>
+<meta name="description" content="Proteção de alterações de cadastro com métodos HTTP adequados, CSRF e validação de entrada.">
+<link rel="canonical" href="https://fernandak.github.io/pt-br/case-studies/gerenciador-mvc-security/">
+<link rel="alternate" hreflang="pt-BR" href="https://fernandak.github.io/pt-br/case-studies/gerenciador-mvc-security/">
+<link rel="alternate" hreflang="en" href="https://fernandak.github.io/en/case-studies/gerenciador-mvc-security/">
+<link rel="alternate" hreflang="x-default" href="https://fernandak.github.io/pt-br/case-studies/gerenciador-mvc-security/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="gerenciador — segurança das operações MVC">
+<meta property="og:description" content="Proteção de alterações de cadastro com métodos HTTP adequados, CSRF e validação de entrada.">
+<meta property="og:url" content="https://fernandak.github.io/pt-br/case-studies/gerenciador-mvc-security/">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="/assets/brand/fpf.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="header"><div class="wrap header-inner"><a class="brand" href="/pt-br/" aria-label="Fernanda Pereira Ferreira"><img src="/assets/brand/fpf.svg" width="64" height="40" alt="FPF"></a><nav aria-label="Navegação principal"><a href="/pt-br/#insights">Estudos técnicos</a><a href="/pt-br/case-studies/gerenciador-mvc-security/" lang="pt-BR" aria-current="page">PT-BR</a><a href="/en/case-studies/gerenciador-mvc-security/" lang="en">EN</a></nav></div></header>
+<main id="main" class="wrap">
+<section class="hero"><p class="eyebrow">ESTUDO TÉCNICO · REVISÃO</p><h1>gerenciador — segurança das operações MVC</h1><p class="lede">Proteção de alterações de cadastro com métodos HTTP adequados, CSRF e validação de entrada.</p><p>Data da evidência: 7 de dezembro de 2026.</p></section>
+<section id="problem"><h2>Problema</h2><p>A revisão do projeto encontrou operações mutáveis associadas a GET e validação insuficiente dos dados. O objetivo foi separar leitura de alterações de estado e impedir a persistência de formulários inválidos.</p></section>
+<section id="current"><h2>Arquitetura atual</h2><p>A aplicação Spring Boot utiliza Thymeleaf, controlador MVC, serviço, repositório JPA e PostgreSQL. A revisão proposta concentra as mudanças na fronteira HTTP; não redefine a arquitetura de persistência.</p></section>
+<section id="decision"><h2>Decisão proposta</h2><p>A exclusão utiliza POST, com proteção CSRF do Spring Security. Os formulários mantêm o fluxo MVC e apresentam erros de validação do nome e e-mail. A substituição de GET por POST é uma mudança intencional de contrato.</p><figure class="flow-figure"><figcaption>Fluxo proposto (representação conceitual)</figcaption><ol class="flow-diagram"><li>Formulário Thymeleaf</li><li>Validação CSRF</li><li>Controlador MVC e validação</li><li>Serviço de clientes</li><li>Persistência JPA</li></ol></figure></section>
+<section id="evidence"><h2>Evidências de teste</h2><p>No SHA indicado, os dez testes MockMvc passaram, sem falhas, erros ou testes ignorados. A execução usou Java 17, Maven 3.9.9, serviço mockado, dados sintéticos e rede isolada.</p></section>
+<section id="limitations"><h2>Limitações</h2><p>O PR está em revisão. Os testes não comprovam autenticação, autorização, compatibilidade do PostgreSQL nem comportamento em produção. O controle de acesso e a validação conjunta dos PRs continuam pendentes.</p></section>
+<section id="references"><h2>Referências e reprodução</h2><p><a href="https://github.com/Fernandak/gerenciador/pull/7">Revisão pública #7</a> · <a href="https://github.com/Fernandak/gerenciador/commit/116ebc86f7f186c9b57af6ac98a8941d47b89449">SHA 116ebc86f7f1</a></p><p>Consulte o PR e execute ClienteControllerSecurityTest com dependências pré-resolvidas e Maven offline em rede isolada.</p></section>
+</main><footer class="wrap footer"><p>© Fernanda Pereira Ferreira</p></footer>
+</body></html>
