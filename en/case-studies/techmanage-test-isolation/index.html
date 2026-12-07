@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechManage — integration test isolation | Fernanda Pereira Ferreira</title>
+<meta name="description" content="Isolating H2 databases per Spring context without changing functional code.">
+<link rel="canonical" href="https://fernandak.github.io/en/case-studies/techmanage-test-isolation/">
+<link rel="alternate" hreflang="pt-BR" href="https://fernandak.github.io/pt-br/case-studies/techmanage-test-isolation/">
+<link rel="alternate" hreflang="en" href="https://fernandak.github.io/en/case-studies/techmanage-test-isolation/">
+<link rel="alternate" hreflang="x-default" href="https://fernandak.github.io/pt-br/case-studies/techmanage-test-isolation/">
+<link rel="icon" href="/assets/brand/fpf.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<meta property="og:site_name" content="Fernanda Pereira Ferreira">
+<meta property="og:image" content="https://fernandak.github.io/assets/brand/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FPF monogram on a dark navy background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fernandak.github.io/assets/brand/og-card.png">
+<meta name="twitter:image:alt" content="FPF monogram on a dark navy background">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TechManage — integration test isolation | Fernanda Pereira Ferreira">
+<meta property="og:description" content="Isolating H2 databases per Spring context without changing functional code.">
+<meta property="og:url" content="https://fernandak.github.io/en/case-studies/techmanage-test-isolation/">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="wrap header-inner"><a class="brand" href="/en/" aria-label="Fernanda Pereira Ferreira"><img src="/assets/brand/fpf.svg" width="64" height="40" alt="FPF"></a><nav aria-label="Main navigation"><a href="/en/#insights">Technical studies</a><a href="/pt-br/case-studies/techmanage-test-isolation/" lang="pt-BR">PT-BR</a><a href="/en/case-studies/techmanage-test-isolation/" lang="en" aria-current="page">EN</a></nav></div></header>
+<main id="main" class="wrap">
+<section class="hero"><p class="eyebrow">TECHNICAL STUDY · REVIEW</p><h1>TechManage — integration test isolation</h1><p class="lede">Isolating H2 databases per Spring context without changing functional code.</p><p>Evidence date: December 7, 2026.</p></section>
+<section id="problem"><h2>Problem</h2><p>The initial audit recorded one initialization error in a 15-test suite. Running classes in separate processes indicated interference between contexts using the same in-memory H2 database.</p></section>
+<section id="current"><h2>Current architecture</h2><p>The Java/Spring Boot application has a REST controller, service, JPA repository and H2 database. The observed problem concerned test contexts; no functional architecture change was needed.</p></section>
+<section id="decision"><h2>Proposed decision</h2><p>The proposal assigns an independent in-memory database name to each test context through DynamicPropertySource. Separate JVM processes were considered a workaround, not a requirement for the tested revision.</p></section>
+<section id="evidence"><h2>Test evidence</h2><p>At the referenced revision, 17 tests passed in two consecutive mvn -o clean test runs. All 15 previous tests were retained and two HTTP cases were added. Java 17 and Maven 3.9.9; dependencies resolved first, external network isolated.</p><p>Follow-up: 37 Java tests and four workflows passed. The build-resolution audit returned 15 distinct advisory IDs; Trivy findings remain under triage. <a href="https://github.com/Fernandak/techManage/pull/12">PR #12</a> · <a href="https://github.com/Fernandak/techManage/commit/2c6c9ec6b7f7208d984bb71800b8071e61ba7e80">SHA 2c6c9ec6b7f7</a>.</p></section>
+<section id="limitations"><h2>Limitations</h2><p>Results describe review branches, not production. They do not establish performance, comprehensive coverage or absence of vulnerabilities.</p></section>
+<section id="references"><h2>References and reproduction</h2><p><a href="https://github.com/Fernandak/techManage/pull/7">Public review #7</a> · <a href="https://github.com/Fernandak/techManage/commit/864eb5dcae87e3345a4612903732e9fd2139fb3f">SHA 864eb5dcae87</a></p><p>Consult the exact revision and commands in the PR; prepare dependencies before running offline, without live services.</p></section>
+</main><footer class="wrap footer"><p>© Fernanda Pereira Ferreira</p></footer>
+</body></html>

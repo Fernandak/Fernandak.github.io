@@ -1,0 +1,103 @@
+{
+  "description": "Hand-authored bilingual synthetic engineering snippets; not production data or an independent benchmark.",
+  "documents": [
+    {
+      "id": "auth",
+      "text": "autorização identidade proprietário autenticação acesso negado token; authorization identity owner authentication access denied token"
+    },
+    {
+      "id": "money",
+      "text": "precisão monetária decimal centavos arredondamento valor subtotal; monetary precision decimal cents rounding price subtotal"
+    },
+    {
+      "id": "stock",
+      "text": "estoque reserva idempotência compensação devolução repetição operação; stock reservation idempotency compensation release replay operation"
+    },
+    {
+      "id": "migration",
+      "text": "migração esquema banco dados compatibilidade backup restauração; migration schema database compatibility backup restore"
+    },
+    {
+      "id": "isolation",
+      "text": "teste isolamento loopback rede dependências sintéticas; test isolation loopback network synthetic dependencies"
+    },
+    {
+      "id": "resilience",
+      "text": "timeout integração HTTP erro upstream novas tentativas; timeout HTTP integration upstream error retries"
+    },
+    {
+      "id": "audit",
+      "text": "vulnerabilidade dependências inventário auditoria severidade aplicabilidade; vulnerability dependencies inventory audit severity applicability"
+    },
+    {
+      "id": "seo",
+      "text": "acessibilidade contraste metadados navegação sitemap; accessibility contrast metadata navigation sitemap"
+    }
+  ],
+  "queries": [
+    {
+      "id": "q1",
+      "lang": "pt",
+      "text": "como evitar arredondamento de centavos",
+      "relevant": [
+        "money"
+      ]
+    },
+    {
+      "id": "q2",
+      "lang": "en",
+      "text": "stock reservation replay",
+      "relevant": [
+        "stock"
+      ]
+    },
+    {
+      "id": "q3",
+      "lang": "pt",
+      "text": "migração esquema e restauração",
+      "relevant": [
+        "migration"
+      ]
+    },
+    {
+      "id": "q4",
+      "lang": "en",
+      "text": "upstream HTTP timeout retries",
+      "relevant": [
+        "resilience"
+      ]
+    },
+    {
+      "id": "q5",
+      "lang": "pt",
+      "text": "autorização por proprietário",
+      "relevant": [
+        "auth"
+      ]
+    },
+    {
+      "id": "q6",
+      "lang": "en",
+      "text": "dependency vulnerability audit",
+      "relevant": [
+        "audit"
+      ]
+    },
+    {
+      "id": "q7",
+      "lang": "pt",
+      "text": "teste isolamento rede dependências",
+      "relevant": [
+        "isolation"
+      ]
+    },
+    {
+      "id": "q8",
+      "lang": "en",
+      "text": "contrast accessibility metadata",
+      "relevant": [
+        "seo"
+      ]
+    }
+  ]
+}

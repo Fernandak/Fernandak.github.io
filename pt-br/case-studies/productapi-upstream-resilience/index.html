@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProductAPI — resiliência de integrações | Fernanda Pereira Ferreira</title>
+<meta name="description" content="Timeouts explícitos, respostas de erro sanitizadas e proteção contra novas tentativas automáticas de escrita.">
+<link rel="canonical" href="https://fernandak.github.io/pt-br/case-studies/productapi-upstream-resilience/">
+<link rel="alternate" hreflang="pt-BR" href="https://fernandak.github.io/pt-br/case-studies/productapi-upstream-resilience/">
+<link rel="alternate" hreflang="en" href="https://fernandak.github.io/en/case-studies/productapi-upstream-resilience/">
+<link rel="alternate" hreflang="x-default" href="https://fernandak.github.io/pt-br/case-studies/productapi-upstream-resilience/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ProductAPI — resiliência de integrações">
+<meta property="og:description" content="Timeouts explícitos, respostas de erro sanitizadas e proteção contra novas tentativas automáticas de escrita.">
+<meta property="og:url" content="https://fernandak.github.io/pt-br/case-studies/productapi-upstream-resilience/">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="/assets/brand/fpf.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<meta property="og:site_name" content="Fernanda Pereira Ferreira">
+<meta property="og:image" content="https://fernandak.github.io/assets/brand/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Monograma FPF sobre fundo azul-marinho escuro">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fernandak.github.io/assets/brand/og-card.png">
+<meta name="twitter:image:alt" content="Monograma FPF sobre fundo azul-marinho escuro">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="header"><div class="wrap header-inner"><a class="brand" href="/pt-br/" aria-label="Fernanda Pereira Ferreira"><img src="/assets/brand/fpf.svg" width="64" height="40" alt="FPF"></a><nav aria-label="Navegação principal"><a href="/pt-br/#insights">Estudos técnicos</a><a href="/pt-br/case-studies/productapi-upstream-resilience/" lang="pt-BR" aria-current="page">PT-BR</a><a href="/en/case-studies/productapi-upstream-resilience/" lang="en">EN</a></nav></div></header>
+<main id="main" class="wrap">
+<section class="hero"><p class="eyebrow">ESTUDO TÉCNICO · REVISÃO</p><h1>ProductAPI — resiliência de integrações</h1><p class="lede">Timeouts explícitos, respostas de erro sanitizadas e proteção contra novas tentativas automáticas de escrita.</p><p>Data da evidência: 7 de dezembro de 2026.</p></section>
+<section id="problem"><h2>Problema</h2><p>Integrações HTTP podem falhar por timeout, indisponibilidade ou resposta inválida. A aplicação precisa representar falhas sem confundir o cliente com sucesso ou expor conteúdo interno do provedor.</p></section>
+<section id="current"><h2>Arquitetura atual</h2><p>A API Java/Spring usa um controlador REST, serviço e cliente OpenFeign para comunicar-se com um provedor HTTP externo. Os testes usam WireMock local e não acessam o provedor real.</p></section>
+<section id="decision"><h2>Decisão proposta</h2><p>A proposta define timeouts configuráveis, desabilita retries automáticos e padroniza os erros com ProblemDetail. Respostas inválidas, falhas externas e timeouts são diferenciados. Uma escrita que excede o timeout tem resultado desconhecido e exige reconciliação, não repetição automática.</p><figure class="flow-figure"><figcaption>Fluxo proposto (representação conceitual)</figcaption><ol class="flow-diagram"><li>Cliente REST</li><li>Controlador e serviço</li><li>OpenFeign: timeout e sem retry</li><li>Provedor HTTP simulado</li></ol></figure></section>
+<section id="evidence"><h2>Evidências de teste</h2><p>A suíte completa passou com 12 testes, incluindo oito novos cenários e quatro anteriores, sem falhas, erros ou testes ignorados. Ambiente Java 17, Maven 3.9.9 e WireMock em loopback isolado.</p><p>Evolução: 15 testes Java aprovados após modernização, documentação arquitetural e higiene Maven. <a href="https://github.com/Fernandak/ProductAPI/pull/8">PR #8</a> · <a href="https://github.com/Fernandak/ProductAPI/commit/df0e5746e5c3f45ca61480f5c00afa2a2be35cde">SHA df0e5746e5c3</a>.</p></section>
+<section id="limitations"><h2>Limitações</h2><p>As revisões ainda não foram integradas. Não comprovam o contrato integral do provedor, idempotência, observabilidade distribuída ou disponibilidade em produção.</p></section>
+<section id="references"><h2>Referências e reprodução</h2><p><a href="https://github.com/Fernandak/ProductAPI/pull/6">Revisão pública #6</a> · <a href="https://github.com/Fernandak/ProductAPI/commit/ec4cdb8a3376ede59a83c1287ac8ebeb573507ba">SHA ec4cdb8a3376</a></p><p>Consulte o SHA e a documentação do PR. Resolva dependências antes da execução offline de mvn clean test em rede isolada.</p></section>
+</main><footer class="wrap footer"><p>© Fernanda Pereira Ferreira</p></footer>
+</body></html>
