@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProductAPI — contrato de atualização HTTP | Fernanda Pereira Ferreira</title>
+<meta name="description" content="Preservação do payload em uma integração REST com OpenFeign.">
+<link rel="canonical" href="https://fernandak.github.io/pt-br/case-studies/productapi-update-contract/">
+<link rel="alternate" hreflang="pt-BR" href="https://fernandak.github.io/pt-br/case-studies/productapi-update-contract/">
+<link rel="alternate" hreflang="en" href="https://fernandak.github.io/en/case-studies/productapi-update-contract/">
+<link rel="alternate" hreflang="x-default" href="https://fernandak.github.io/pt-br/case-studies/productapi-update-contract/">
+<link rel="icon" href="/assets/brand/fpf.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="header"><div class="wrap header-inner"><a class="brand" href="/pt-br/" aria-label="Fernanda Pereira Ferreira"><img src="/assets/brand/fpf.svg" width="64" height="40" alt="FPF"></a><nav aria-label="Navegação principal"><a href="/pt-br/#insights">Estudos técnicos</a><a href="/pt-br/case-studies/productapi-update-contract/" lang="pt-BR" aria-current="page">PT-BR</a><a href="/en/case-studies/productapi-update-contract/" lang="en">EN</a></nav></div></header>
+<main id="main" class="wrap">
+<section class="hero"><p class="eyebrow">ESTUDO TÉCNICO · REVISÃO</p><h1>ProductAPI — contrato de atualização HTTP</h1><p class="lede">Preservação do payload em uma integração REST com OpenFeign.</p><p>Data da evidência: 7 de dezembro de 2026.</p></section>
+<section id="problem"><h2>Problema</h2><p>O controlador recebia um DTO de produto, mas a chamada de atualização ao cliente Feign não encaminhava esse objeto.</p></section>
+<section id="current"><h2>Arquitetura atual</h2><p>O fluxo existente possui controlador Spring MVC, serviço e cliente OpenFeign que acessa um fornecedor REST. A API pública utiliza PUT para atualizar um produto.</p></section>
+<section id="decision"><h2>Decisão proposta</h2><p>Encaminhar explicitamente o DTO do serviço ao cliente Feign com RequestBody e permitir configurar a URL de integração. WireMock fica restrito ao escopo de teste para verificar a fronteira HTTP sem acessar o fornecedor real.</p></section>
+<section id="evidence"><h2>Evidências de teste</h2><p>Na revisão indicada, quatro testes passaram: um teste de contexto e três testes de contrato. Foi verificado o método PUT, caminho, JSON de solicitação e resposta; também foram exercitados retornos upstream 404 e 500. Execução offline com loopback isolado.</p></section>
+<section id="limitations"><h2>Limitações</h2><p>A revisão ainda não foi integrada. O mapeamento HTTP de erros para consumidores, análise de dependências e políticas de resiliência são atividades distintas. Nenhum comportamento do fornecedor real foi comprovado.</p></section>
+<section id="references"><h2>Referências e reprodução</h2><p><a href="https://github.com/Fernandak/ProductAPI/pull/5">Revisão pública #5</a> · <a href="https://github.com/Fernandak/ProductAPI/commit/ebf4a26f527c11a2977b416c3824535e5ea41d21">SHA ebf4a26f527c</a></p><p>Consulte a revisão exata e os comandos no PR; prepare dependências antes da execução offline, sem serviços reais.</p></section>
+</main><footer class="wrap footer"><p>© Fernanda Pereira Ferreira</p></footer>
+</body></html>
