@@ -102,12 +102,16 @@ for slug in ["techmanage-test-isolation","productapi-update-contract","gerenciad
     b = validate(ROOT / en_url.lstrip("/") / "index.html", "en", en_url, case_ids, False, pt_url, en_url)
     assert a == b
     expected_locations.update((SITE + pt_url, SITE + en_url))
+pt_lab = "/pt-br/ai-lab/retrieval-baseline/"
+en_lab = "/en/ai-lab/retrieval-baseline/"
+assert validate(ROOT / pt_lab.lstrip("/") / "index.html", "pt-BR", pt_lab, case_ids, False, pt_lab, en_lab) == validate(ROOT / en_lab.lstrip("/") / "index.html", "en", en_lab, case_ids, False, pt_lab, en_lab)
+expected_locations.update((SITE + pt_lab, SITE + en_lab))
 assert locations == expected_locations
 assert (ROOT / ".nojekyll").exists()
 assert "Sitemap: " + SITE + "/sitemap.xml" in (ROOT / "robots.txt").read_text()
 js = (ROOT / "js/site.js").read_text()
 assert "innerHTML" not in js and "eval(" not in js and "new Function" not in js
-print("PASS: 11 pages (3 home, 8 case studies), PT/EN anchor parity, local resources, cross-page anchors, canonical/hreflang, sitemap, terminal static safety checks")
+print("PASS: 13 pages (3 home, 8 case studies, 2 lab pages), PT/EN anchor parity, local resources, cross-page anchors, canonical/hreflang, sitemap, terminal static safety checks")
 
 # Decode PNG and verify chunk CRCs and image dimensions.
 png = (ROOT / "assets/brand/og-card.png").read_bytes()
@@ -146,4 +150,4 @@ for fg,bg,minimum in [
     ("#7dd3fc","#080d16",4.5),("#7a91ab","#0b1019",3)
 ]:
     assert contrast(fg,bg) >= minimum,(fg,bg,contrast(fg,bg))
-print("PASS: 11 pages social metadata, 1200x630 PNG decoding and 12 contrast pairs (not a WCAG verdict)")
+print("PASS: 13 pages social metadata, 1200x630 PNG decoding and 12 contrast pairs (not a WCAG verdict)")

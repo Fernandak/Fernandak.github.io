@@ -20,4 +20,4 @@ jobs:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip -brief link; exec runuser -u "$1" -- bash -c "python3 tools/validate_site.py && node --check js/site.js"' -- "$(id -un)"
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip -brief link; exec runuser -u "$1" -- bash -c "python3 tools/validate_site.py && node --check js/site.js && python3 -m unittest discover -s lab/retrieval-baseline -v && python3 lab/retrieval-baseline/evaluate.py"' -- "$(id -un)"
