@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/profile-banner.svg" alt="Fernanda Pereira Ferreira — Software Engineering, Architecture and AI" width="100%" />
+</p>
+
 # Fernanda Pereira Ferreira
 
 **Software Engineering | Software Architecture & AI**

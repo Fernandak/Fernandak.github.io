@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="title desc">
+<title id="title">Fernanda Pereira Ferreira — Software Engineering, Architecture and AI</title>
+<desc id="desc">Executive FPF monogram, midnight navy background, blue architectural diagram, and professional positioning.</desc>
+<defs>
+  <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0B1019"/><stop offset="1" stop-color="#172E49"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#7DD3FC" stroke-opacity=".09"/></pattern>
+</defs>
+<rect width="1280" height="320" rx="16" fill="url(#background)"/>
+<rect x="1" y="1" width="1278" height="318" rx="15" fill="none" stroke="#496482"/>
+<rect x="800" width="480" height="320" fill="url(#grid)" rx="16"/>
+<path d="M830 40V280" stroke="#496482" stroke-opacity=".55"/>
+<g transform="translate(56 45) scale(.62)" fill="none" stroke="#E2E8F0" stroke-width="5" stroke-linejoin="round">
+  <path d="M15 87V22H55 M15 52H48 M69 87V22H88 Q111 22 111 42Q111 62 88 62H69 M125 87V22H165 M125 52H158"/>
+  <path d="M15 99H165" stroke="#2563EB" stroke-width="4"/>
+</g>
+<g font-family="Arial, Helvetica, sans-serif">
+  <text x="58" y="145" fill="#7DD3FC" font-size="16" font-weight="700" letter-spacing="3">SOFTWARE ENGINEERING · ARCHITECTURE · AI</text>
+  <text x="56" y="207" fill="#E2E8F0" font-size="49" font-weight="700">Fernanda Pereira Ferreira</text>
+  <text x="58" y="250" fill="#B5C2D4" font-size="23">Engineering today. Architecting tomorrow.</text>
+  <path d="M58 276H255" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+  <g fill="none" stroke="#7DD3FC" stroke-width="2">
+    <path d="M1046 124V160H933V190 M1046 160H1159V190 M1046 160V190"/>
+    <rect x="963" y="75" width="166" height="49" rx="7" fill="#172E49"/>
+    <rect x="874" y="190" width="118" height="46" rx="6" fill="#121C2B"/>
+    <rect x="1002" y="190" width="88" height="46" rx="6" fill="#121C2B"/>
+    <rect x="1100" y="190" width="118" height="46" rx="6" fill="#121C2B"/>
+  </g>
+  <g fill="#E2E8F0" font-size="13" font-weight="700" text-anchor="middle">
+    <text x="1046" y="104">ARCHITECTURE</text>
+    <text x="933" y="218">ENGINEERING</text>
+    <text x="1046" y="218">QUALITY</text>
+    <text x="1159" y="218">APPLIED AI</text>
+  </g>
+</g>
+</svg>
