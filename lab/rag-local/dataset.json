@@ -1,0 +1,73 @@
+{
+  "description": "Hand-authored synthetic bilingual facts and paraphrase queries for a local RAG demonstration; not independent evaluation.",
+  "documents": [
+    {
+      "id": "money",
+      "text": "Store monetary amounts as exact decimal values; round at an explicitly specified boundary rather than using binary floating point. Armazene valores monetários como decimais exatos; arredonde em uma fronteira definida, não usando ponto flutuante binário."
+    },
+    {
+      "id": "stock",
+      "text": "An idempotency key identifies the original stock movement; replay must not debit the balance twice. Uma chave de idempotência identifica a movimentação original de estoque; uma repetição não deve debitar o saldo duas vezes."
+    },
+    {
+      "id": "security",
+      "text": "A verified identity is not sufficient for object authorization; verify ownership before retrieving the object. Identidade verificada não basta para autorizar um objeto; valide a propriedade antes de consultar."
+    },
+    {
+      "id": "migration",
+      "text": "For an existing database, inspect the schema and rehearse backup restoration before explicit migration adoption. Para banco existente, inspecione o esquema e ensaie a restauração do backup antes da adoção explícita."
+    },
+    {
+      "id": "isolation",
+      "text": "Offline tests use synthetic credentials, a disposable database, and networking restricted to loopback. Testes offline usam credenciais sintéticas, banco descartável e rede restrita ao loopback."
+    },
+    {
+      "id": "resilience",
+      "text": "A write that times out has an uncertain outcome; avoid automatic replay unless the upstream guarantees idempotency. Uma escrita com timeout tem resultado incerto; evite repetição automática sem garantia de idempotência."
+    }
+  ],
+  "queries": [
+    {
+      "id": "q1",
+      "text": "Qual representação impede erros de ponto flutuante em preços?",
+      "relevant": [
+        "money"
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "How can a repeated inventory request avoid reducing the balance again?",
+      "relevant": [
+        "stock"
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "Por que saber quem é o usuário não permite acessar todo registro?",
+      "relevant": [
+        "security"
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "What should an operator check before adopting migrations in an existing schema?",
+      "relevant": [
+        "migration"
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "Como executar testes sem utilizar um banco de produção?",
+      "relevant": [
+        "isolation"
+      ]
+    },
+    {
+      "id": "q6",
+      "text": "What is the safe response when a remote mutation times out?",
+      "relevant": [
+        "resilience"
+      ]
+    }
+  ]
+}
