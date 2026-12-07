@@ -11,6 +11,14 @@
 <link rel="alternate" hreflang="x-default" href="https://fernandak.github.io/pt-br/case-studies/productapi-update-contract/">
 <link rel="icon" href="/assets/brand/fpf.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
+<meta property="og:site_name" content="Fernanda Pereira Ferreira">
+<meta property="og:image" content="https://fernandak.github.io/assets/brand/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FPF monogram on a dark navy background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fernandak.github.io/assets/brand/og-card.png">
+<meta name="twitter:image:alt" content="FPF monogram on a dark navy background">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -20,8 +28,8 @@
 <section id="problem"><h2>Problem</h2><p>The controller received a product DTO, but the update call to the Feign client did not forward it.</p></section>
 <section id="current"><h2>Current architecture</h2><p>The existing flow consists of a Spring MVC controller, service and OpenFeign client accessing a REST provider. The public API uses PUT for product updates.</p></section>
 <section id="decision"><h2>Proposed decision</h2><p>Explicitly forward the DTO from the service to the Feign client with RequestBody and make the integration URL configurable. WireMock is restricted to test scope to verify the HTTP boundary without calling the actual provider.</p></section>
-<section id="evidence"><h2>Test evidence</h2><p>At the referenced revision, four tests passed: one context test and three contract tests. The PUT method, path, request JSON and response were verified; upstream 404 and 500 responses were exercised. Offline execution with isolated loopback.</p></section>
-<section id="limitations"><h2>Limitations</h2><p>The revision has not been merged. Consumer-facing error mapping, dependency analysis and resilience policies are separate tasks. No actual provider behavior was established.</p></section>
+<section id="evidence"><h2>Test evidence</h2><p>At the referenced revision, four tests passed: one context test and three contract tests. The PUT method, path, request JSON and response were verified; upstream 404 and 500 responses were exercised. Offline execution with isolated loopback.</p><p>Follow-up: 15 Java tests passed, with architecture documentation and Maven output hygiene. <a href="https://github.com/Fernandak/ProductAPI/pull/8">PR #8</a> · <a href="https://github.com/Fernandak/ProductAPI/commit/df0e5746e5c3f45ca61480f5c00afa2a2be35cde">SHA df0e5746e5c3</a>.</p></section>
+<section id="limitations"><h2>Limitations</h2><p>The revision has not been merged. Actual provider compatibility, security and end-to-end idempotency remain open.</p></section>
 <section id="references"><h2>References and reproduction</h2><p><a href="https://github.com/Fernandak/ProductAPI/pull/5">Public review #5</a> · <a href="https://github.com/Fernandak/ProductAPI/commit/ebf4a26f527c11a2977b416c3824535e5ea41d21">SHA ebf4a26f527c</a></p><p>Consult the exact revision and commands in the PR; prepare dependencies before running offline, without live services.</p></section>
 </main><footer class="wrap footer"><p>© Fernanda Pereira Ferreira</p></footer>
 </body></html>

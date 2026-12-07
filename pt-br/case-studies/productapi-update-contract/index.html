@@ -11,6 +11,14 @@
 <link rel="alternate" hreflang="x-default" href="https://fernandak.github.io/pt-br/case-studies/productapi-update-contract/">
 <link rel="icon" href="/assets/brand/fpf.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
+<meta property="og:site_name" content="Fernanda Pereira Ferreira">
+<meta property="og:image" content="https://fernandak.github.io/assets/brand/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Monograma FPF sobre fundo azul-marinho escuro">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fernandak.github.io/assets/brand/og-card.png">
+<meta name="twitter:image:alt" content="Monograma FPF sobre fundo azul-marinho escuro">
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -20,8 +28,8 @@
 <section id="problem"><h2>Problema</h2><p>O controlador recebia um DTO de produto, mas a chamada de atualização ao cliente Feign não encaminhava esse objeto.</p></section>
 <section id="current"><h2>Arquitetura atual</h2><p>O fluxo existente possui controlador Spring MVC, serviço e cliente OpenFeign que acessa um fornecedor REST. A API pública utiliza PUT para atualizar um produto.</p></section>
 <section id="decision"><h2>Decisão proposta</h2><p>Encaminhar explicitamente o DTO do serviço ao cliente Feign com RequestBody e permitir configurar a URL de integração. WireMock fica restrito ao escopo de teste para verificar a fronteira HTTP sem acessar o fornecedor real.</p></section>
-<section id="evidence"><h2>Evidências de teste</h2><p>Na revisão indicada, quatro testes passaram: um teste de contexto e três testes de contrato. Foi verificado o método PUT, caminho, JSON de solicitação e resposta; também foram exercitados retornos upstream 404 e 500. Execução offline com loopback isolado.</p></section>
-<section id="limitations"><h2>Limitações</h2><p>A revisão ainda não foi integrada. O mapeamento HTTP de erros para consumidores, análise de dependências e políticas de resiliência são atividades distintas. Nenhum comportamento do fornecedor real foi comprovado.</p></section>
+<section id="evidence"><h2>Evidências de teste</h2><p>Na revisão indicada, quatro testes passaram: um teste de contexto e três testes de contrato. Foi verificado o método PUT, caminho, JSON de solicitação e resposta; também foram exercitados retornos upstream 404 e 500. Execução offline com loopback isolado.</p><p>Evolução: 15 testes Java aprovados, documentação arquitetural e proteção contra artefatos Maven rastreados. <a href="https://github.com/Fernandak/ProductAPI/pull/8">PR #8</a> · <a href="https://github.com/Fernandak/ProductAPI/commit/df0e5746e5c3f45ca61480f5c00afa2a2be35cde">SHA df0e5746e5c3</a>.</p></section>
+<section id="limitations"><h2>Limitações</h2><p>A revisão ainda não foi integrada. O contrato real do provedor, segurança e idempotência integral continuam pendentes.</p></section>
 <section id="references"><h2>Referências e reprodução</h2><p><a href="https://github.com/Fernandak/ProductAPI/pull/5">Revisão pública #5</a> · <a href="https://github.com/Fernandak/ProductAPI/commit/ebf4a26f527c11a2977b416c3824535e5ea41d21">SHA ebf4a26f527c</a></p><p>Consulte a revisão exata e os comandos no PR; prepare dependências antes da execução offline, sem serviços reais.</p></section>
 </main><footer class="wrap footer"><p>© Fernanda Pereira Ferreira</p></footer>
 </body></html>

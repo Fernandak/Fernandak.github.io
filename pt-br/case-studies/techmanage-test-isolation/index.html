@@ -11,6 +11,14 @@
 <link rel="alternate" hreflang="x-default" href="https://fernandak.github.io/pt-br/case-studies/techmanage-test-isolation/">
 <link rel="icon" href="/assets/brand/fpf.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
+<meta property="og:site_name" content="Fernanda Pereira Ferreira">
+<meta property="og:image" content="https://fernandak.github.io/assets/brand/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Monograma FPF sobre fundo azul-marinho escuro">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fernandak.github.io/assets/brand/og-card.png">
+<meta name="twitter:image:alt" content="Monograma FPF sobre fundo azul-marinho escuro">
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -20,8 +28,8 @@
 <section id="problem"><h2>Problema</h2><p>Na auditoria inicial, a suíte de 15 testes apresentou um erro de inicialização. Execuções em processos separados indicaram interferência entre contextos que usavam o mesmo banco H2 em memória.</p></section>
 <section id="current"><h2>Arquitetura atual</h2><p>A aplicação Java/Spring Boot possui controlador REST, serviço, repositório JPA e banco H2. O problema observado envolvia os contextos de teste; não foi necessário alterar a arquitetura funcional.</p></section>
 <section id="decision"><h2>Decisão proposta</h2><p>A proposta atribui um nome de banco em memória independente a cada contexto de teste, utilizando DynamicPropertySource. A alternativa de executar cada classe em um processo separado foi considerada apenas um contorno; não é necessária na revisão testada.</p></section>
-<section id="evidence"><h2>Evidências de teste</h2><p>Na revisão indicada, 17 testes passaram em duas execuções consecutivas de mvn -o clean test. Foram preservados os 15 testes anteriores e acrescentados dois casos HTTP. Ambiente Java 17 e Maven 3.9.9, dependências pré-resolvidas, rede externa isolada.</p></section>
-<section id="limitations"><h2>Limitações</h2><p>Resultado de testes em branch de revisão, não de produção nem de código integrado. Não comprova desempenho, segurança, resiliência ou cobertura integral. CI e novas validações continuam pendentes.</p></section>
+<section id="evidence"><h2>Evidências de teste</h2><p>Na revisão indicada, 17 testes passaram em duas execuções consecutivas de mvn -o clean test. Foram preservados os 15 testes anteriores e acrescentados dois casos HTTP. Ambiente Java 17 e Maven 3.9.9, dependências pré-resolvidas, rede externa isolada.</p><p>Evolução: 37 testes Java e quatro workflows aprovados. A auditoria de plugins retornou 15 identificadores distintos; os resultados do Trivy permanecem em triagem. <a href="https://github.com/Fernandak/techManage/pull/12">PR #12</a> · <a href="https://github.com/Fernandak/techManage/commit/2c6c9ec6b7f7208d984bb71800b8071e61ba7e80">SHA 2c6c9ec6b7f7</a>.</p></section>
+<section id="limitations"><h2>Limitações</h2><p>Os resultados descrevem branches de revisão, não produção. Não comprovam desempenho, cobertura integral ou ausência de vulnerabilidades.</p></section>
 <section id="references"><h2>Referências e reprodução</h2><p><a href="https://github.com/Fernandak/techManage/pull/7">Revisão pública #7</a> · <a href="https://github.com/Fernandak/techManage/commit/864eb5dcae87e3345a4612903732e9fd2139fb3f">SHA 864eb5dcae87</a></p><p>Consulte a revisão exata e os comandos no PR; prepare dependências antes da execução offline, sem serviços reais.</p></section>
 </main><footer class="wrap footer"><p>© Fernanda Pereira Ferreira</p></footer>
 </body></html>

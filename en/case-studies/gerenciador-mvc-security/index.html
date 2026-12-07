@@ -16,6 +16,14 @@
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="/assets/brand/fpf.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
+<meta property="og:site_name" content="Fernanda Pereira Ferreira">
+<meta property="og:image" content="https://fernandak.github.io/assets/brand/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FPF monogram on a dark navy background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fernandak.github.io/assets/brand/og-card.png">
+<meta name="twitter:image:alt" content="FPF monogram on a dark navy background">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,8 +33,8 @@
 <section id="problem"><h2>Problem</h2><p>The project review found state-changing operations associated with GET and insufficient input validation. The goal was to separate reads from state changes and prevent invalid form submissions from reaching persistence.</p></section>
 <section id="current"><h2>Current architecture</h2><p>The Spring Boot application uses Thymeleaf, an MVC controller, a service, a JPA repository, and PostgreSQL. The proposed review concentrates changes at the HTTP boundary rather than redesigning persistence.</p></section>
 <section id="decision"><h2>Proposed decision</h2><p>Deletion uses POST with Spring Security CSRF protection. Forms preserve the MVC flow and display name and email validation errors. Replacing GET with POST is an intentional contract change.</p><figure class="flow-figure"><figcaption>Proposed flow (conceptual representation)</figcaption><ol class="flow-diagram"><li>Thymeleaf form</li><li>CSRF validation</li><li>MVC controller and validation</li><li>Customer service</li><li>JPA persistence</li></ol></figure></section>
-<section id="evidence"><h2>Test evidence</h2><p>At the referenced SHA, all ten MockMvc tests passed with no failures, errors, or skipped tests. The run used Java 17, Maven 3.9.9, a mocked service, synthetic data, and isolated networking.</p></section>
-<section id="limitations"><h2>Limitations</h2><p>The PR is under review. Tests do not establish authentication, authorization, PostgreSQL compatibility, or production behavior. Access control and combined PR validation remain pending.</p></section>
+<section id="evidence"><h2>Test evidence</h2><p>At the referenced SHA, all ten MockMvc tests passed with no failures, errors, or skipped tests. The run used Java 17, Maven 3.9.9, a mocked service, synthetic data, and isolated networking.</p><p>Follow-up: 13 tests passed with MVC, disposable PostgreSQL and Flyway on Spring Boot 4.0.10. OSV returned no matches for 141 coordinates. <a href="https://github.com/Fernandak/gerenciador/pull/11">PR #11</a> · <a href="https://github.com/Fernandak/gerenciador/commit/9fe745c6302d6e4ab4e98fe9178acc44a14158c3">SHA 9fe745c6302d</a>.</p></section>
+<section id="limitations"><h2>Limitations</h2><p>The PR is under review. MVC and PostgreSQL tests do not establish an HTTP-to-database flow, authorization or absence of vulnerabilities.</p></section>
 <section id="references"><h2>References and reproduction</h2><p><a href="https://github.com/Fernandak/gerenciador/pull/7">Public review #7</a> · <a href="https://github.com/Fernandak/gerenciador/commit/116ebc86f7f186c9b57af6ac98a8941d47b89449">SHA 116ebc86f7f1</a></p><p>Consult the PR and run ClienteControllerSecurityTest with dependencies resolved in advance and offline Maven in an isolated network.</p></section>
 </main><footer class="wrap footer"><p>© Fernanda Pereira Ferreira</p></footer>
 </body></html>

@@ -1,19 +1,23 @@
 name: Static portfolio validation
 on:
   pull_request:
-    branches: [master]
+    branches: [master, 'feat/port-*', 'fix/port-*']
 permissions:
   contents: read
 jobs:
   validate:
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Checkout reviewed revision
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-      - name: Validate static structure and bilingual content
-        run: python3 tools/validate_site.py
-      - name: Check JavaScript syntax
-        run: node --check js/site.js
+      - name: Validate exact revision offline
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip -brief link; exec runuser -u "$1" -- bash -c "python3 tools/validate_site.py && node --check js/site.js"' -- "$(id -un)"

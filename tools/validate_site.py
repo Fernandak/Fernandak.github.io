@@ -3,6 +3,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
+import struct
+import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://fernandak.github.io"
@@ -19,6 +21,7 @@ class Document(HTMLParser):
         self.lang = None
         self.h1 = 0
         self.description = False
+        self.meta = {}
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         self.tags.append(tag)
@@ -28,6 +31,10 @@ class Document(HTMLParser):
             self.h1 += 1
         if "id" in a:
             self.ids.append(a["id"])
+        if tag == "meta" and ("property" in a or "name" in a):
+            key = a.get("property", a.get("name"))
+            assert key not in self.meta, f"Duplicate metadata: {key}"
+            self.meta[key] = a.get("content")
         if tag == "meta" and a.get("name") == "description":
             self.description = bool(a.get("content"))
         if tag == "link" and a.get("rel") == "canonical":
@@ -52,6 +59,12 @@ def validate(path, language, canonical, expected=EXPECTED, is_home=True, pt_url=
     if is_home:
         assert {"form", "label"} <= set(page.tags)
     assert page.canonical == [SITE + canonical]
+    assert page.meta['og:url'] == SITE + canonical
+    assert page.meta['og:image'] == page.meta['twitter:image'] == SITE + '/assets/brand/og-card.png'
+    assert page.meta['og:image:width'] == '1200' and page.meta['og:image:height'] == '630'
+    assert page.meta['og:image:alt'] and page.meta['twitter:image:alt']
+    assert page.meta['twitter:card'] == 'summary_large_image'
+    assert page.meta['og:title'] and page.meta['og:description']
     assert page.alternates == {"pt-BR": SITE + pt_url, "en": SITE + en_url, "x-default": SITE + pt_url}
     for tag, key, ref in page.refs:
         parsed = urlsplit(ref)
@@ -95,3 +108,42 @@ assert "Sitemap: " + SITE + "/sitemap.xml" in (ROOT / "robots.txt").read_text()
 js = (ROOT / "js/site.js").read_text()
 assert "innerHTML" not in js and "eval(" not in js and "new Function" not in js
 print("PASS: 11 pages (3 home, 8 case studies), PT/EN anchor parity, local resources, cross-page anchors, canonical/hreflang, sitemap, terminal static safety checks")
+
+# Decode PNG and verify chunk CRCs and image dimensions.
+png = (ROOT / "assets/brand/og-card.png").read_bytes()
+assert png[:8] == b"\x89PNG\r\n\x1a\n"
+offset, compressed = 8, bytearray()
+seen = []
+while offset < len(png):
+    size = struct.unpack(">I", png[offset:offset+4])[0]
+    kind = png[offset+4:offset+8]
+    data = png[offset+8:offset+8+size]
+    crc = struct.unpack(">I", png[offset+8+size:offset+12+size])[0]
+    assert zlib.crc32(kind + data) == crc
+    seen.append(kind)
+    if kind == b"IHDR":
+        assert struct.unpack(">IIBBBBB", data) == (1200,630,2,3,0,0,0)
+    if kind == b"IDAT":
+        compressed.extend(data)
+    offset += size + 12
+assert offset == len(png) and seen[0] == b"IHDR" and seen[-1] == b"IEND" and b"PLTE" in seen
+scanlines = zlib.decompress(compressed)
+assert len(scanlines) == 630 * 301 and all(scanlines[i] == 0 for i in range(0,len(scanlines),301))
+# Configured theme pair regression checks; not a WCAG conformance verdict.
+def luminance(color):
+    values = [int(color[i:i+2],16)/255 for i in (1,3,5)]
+    rgb = [v/12.92 if v<=0.04045 else ((v+0.055)/1.055)**2.4 for v in values]
+    return sum(v*w for v,w in zip(rgb,(0.2126,0.7152,0.0722)))
+def contrast(a,b):
+    l1,l2 = sorted((luminance(a),luminance(b)))
+    return (l2+0.05)/(l1+0.05)
+for fg,bg,minimum in [
+    ("#e2e8f0","#0b1019",4.5),("#b5c2d4","#121c2b",4.5),
+    ("#7dd3fc","#121c2b",4.5),("#ffffff","#2563eb",4.5),
+    ("#0b1019","#f8fafc",4.5),("#475569","#ffffff",4.5),
+    ("#1747a6","#ffffff",4.5),("#ffffff","#1d4ed8",4.5),
+    ("#6483a3","#121c2b",3),("#64748b","#ffffff",3),
+    ("#7dd3fc","#080d16",4.5),("#7a91ab","#0b1019",3)
+]:
+    assert contrast(fg,bg) >= minimum,(fg,bg,contrast(fg,bg))
+print("PASS: 11 pages social metadata, 1200x630 PNG decoding and 12 contrast pairs (not a WCAG verdict)")
