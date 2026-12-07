@@ -1,0 +1,37 @@
+name: Browser and Lighthouse validation
+on:
+  pull_request:
+    branches: [master, 'feat/port-*', 'fix/port-*']
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [mobile, desktop]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Resolve audit tools before isolation
+        run: |
+          set -euo pipefail
+          node --version
+          google-chrome --version
+          chromedriver --version
+          npm install --prefix "$RUNNER_TEMP/portfolio-audit" --ignore-scripts --no-audit --no-fund --save-exact lighthouse@13.7.0
+          sha256sum "$RUNNER_TEMP/portfolio-audit/package-lock.json"
+          "$RUNNER_TEMP/portfolio-audit/node_modules/.bin/lighthouse" --version
+      - name: Browser audit within loopback-only namespace
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip -brief link; exec runuser -u "$1" -- bash tools/run_browser_validation.sh "$2" "$3"' -- "$(id -un)" "$MODE" "$RUNNER_TEMP/portfolio-audit"
