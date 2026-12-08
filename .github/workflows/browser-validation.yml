@@ -1,12 +1,14 @@
 name: Browser and Lighthouse validation
 on:
+  push:
+    branches: [master]
   pull_request:
     branches: [master, 'feat/port-*', 'fix/port-*']
 permissions:
   contents: read
 jobs:
   browser:
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     strategy:
@@ -16,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event_name == 'push' && github.sha || github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Resolve audit tools before isolation
         run: |
@@ -29,7 +31,7 @@ jobs:
           "$RUNNER_TEMP/portfolio-audit/node_modules/.bin/lighthouse" --version
       - name: Browser audit within loopback-only namespace
         env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+          EXPECTED_SHA: ${{ github.event_name == 'push' && github.sha || github.event.pull_request.head.sha }}
           MODE: ${{ matrix.mode }}
         run: |
           set -euo pipefail
