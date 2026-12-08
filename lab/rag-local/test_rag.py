@@ -3,6 +3,7 @@ import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.error import HTTPError
+from unittest.mock import Mock
 from rag import LocalModel, retrieve, normalize, validate_answer, evaluate
 
 
@@ -59,6 +60,18 @@ class LocalRagTest(unittest.TestCase):
         self.assertEqual(result["mrr@3"],1)
         self.assertEqual(result["queries"][0]["response"]["sources"],["a"])
         self.assertEqual(model.answer("anything",[])["abstained"],True)
+
+    def test_bounded_timeout_and_no_automatic_retry(self):
+        self.assertEqual(LocalModel(self.base, "embed", "chat").timeout_seconds, 60)
+        for timeout in (0, -1, 301, True, 2.5):
+            with self.subTest(timeout=timeout), self.assertRaises(ValueError):
+                LocalModel(self.base, "embed", "chat", timeout)
+        model = LocalModel(self.base, "embed", "chat", 180)
+        model.opener.open = Mock(side_effect=TimeoutError("fixture"))
+        with self.assertRaisesRegex(TimeoutError, r"/v1/chat/completions exceeded 180s; no retry"):
+            model.answer("fixture", [{"id":"a", "text":"synthetic"}])
+        model.opener.open.assert_called_once()
+        self.assertEqual(model.opener.open.call_args.kwargs["timeout"], 180)
 
     def test_deterministic_rank_and_invalid_vectors(self):
         docs = [{"id":"b"},{"id":"a"}]
