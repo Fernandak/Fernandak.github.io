@@ -8,6 +8,8 @@ from urllib.parse import urlsplit
 from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHandler
 
 MAX_RESPONSE = 2_000_000
+DEFAULT_TIMEOUT_SECONDS = 60
+MAX_TIMEOUT_SECONDS = 300
 FIXTURE = Path(__file__).with_name("dataset.json")
 
 
@@ -17,7 +19,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 class LocalModel:
-    def __init__(self, base, embedding_model, chat_model):
+    def __init__(self, base, embedding_model, chat_model, timeout_seconds=DEFAULT_TIMEOUT_SECONDS):
         p = urlsplit(base)
         if (p.scheme != "http" or p.hostname != "127.0.0.1"
                 or not p.port or p.username or p.password or p.query or p.fragment
@@ -25,6 +27,9 @@ class LocalModel:
             raise ValueError("Use only http://127.0.0.1:<port> (no credentials, proxy or redirects)")
         if not embedding_model.strip() or not chat_model.strip():
             raise ValueError("Explicit local model identifiers required")
+        if type(timeout_seconds) is not int or not 1 <= timeout_seconds <= MAX_TIMEOUT_SECONDS:
+            raise ValueError(f"Timeout must be an integer from 1 to {MAX_TIMEOUT_SECONDS} seconds")
+        self.timeout_seconds = timeout_seconds
         self.base = f"http://127.0.0.1:{p.port}"
         self.embedding_model = embedding_model
         self.chat_model = chat_model
@@ -33,8 +38,11 @@ class LocalModel:
     def post(self, path, payload):
         req = Request(self.base + path, data=json.dumps(payload).encode("utf-8"),
                       headers={"Content-Type": "application/json"}, method="POST")
-        with self.opener.open(req, timeout=60) as response:
-            body = response.read(MAX_RESPONSE + 1)
+        try:
+            with self.opener.open(req, timeout=self.timeout_seconds) as response:
+                body = response.read(MAX_RESPONSE + 1)
+        except TimeoutError as exc:
+            raise TimeoutError(f"Local model {path} exceeded {self.timeout_seconds}s; no retry attempted") from exc
         if len(body) > MAX_RESPONSE:
             raise ValueError("Model response too large")
         return json.loads(body)
@@ -137,6 +145,7 @@ def evaluate(model, dataset):
                      "response":response,"citation_ids_valid":True})
     return {"scope":"synthetic demonstration, citation membership is not factual verification",
             "embedding_model":model.embedding_model,"chat_model":model.chat_model,
+            "timeout_seconds":model.timeout_seconds,
             "index_ms":index_ms,"recall@3":sum(r["recall@3"] for r in rows)/len(rows),
             "mrr@3":sum(r["mrr@3"] for r in rows)/len(rows),"queries":rows}
 
@@ -146,8 +155,11 @@ def main():
     p.add_argument("--base-url", required=True)
     p.add_argument("--embedding-model", required=True)
     p.add_argument("--chat-model", required=True)
+    p.add_argument("--timeout-seconds", type=int, default=DEFAULT_TIMEOUT_SECONDS,
+                   choices=range(1, MAX_TIMEOUT_SECONDS + 1), metavar="1..300",
+                   help="Socket timeout per local HTTP operation (default 60; no retries)")
     args = p.parse_args()
-    model = LocalModel(args.base_url,args.embedding_model,args.chat_model)
+    model = LocalModel(args.base_url,args.embedding_model,args.chat_model,args.timeout_seconds)
     print(json.dumps(evaluate(model,json.loads(FIXTURE.read_text(encoding="utf-8"))),ensure_ascii=False,indent=2))
 
 
